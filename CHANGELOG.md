@@ -1,5 +1,29 @@
 # Changelog
 
+## v4.1.5
+
+### Security
+
+- **Bump bundled vulnerable runtime dependencies.** Updated `axios`
+  1.16.0 → 1.20.0, `undici` 6.27.0 → 6.29.1 and `follow-redirects`
+  1.16.0 → 1.16.3. All three are bundled into `dist/index.js` and
+  shipped to consumers, so the bundle changes in this release
+  (1899kB → 1988kB) and `@v4` users pick it up. Clears 34 Dependabot
+  alerts on the runtime dependency tree. No API changes. (#88)
+- **Bump vulnerable dev-only transitive dependencies.** Updated
+  `brace-expansion` 1.1.14 → 1.1.21, `handlebars` 4.7.9 → 4.7.10,
+  `cross-spawn` 7.0.6 → 7.1.2, `js-yaml` 3.15.0 → 3.15.2 and
+  `browserslist` 4.28.2 → 4.28.9. None are bundled into
+  `dist/index.js`, so there is no consumer impact. Clears 27 further
+  Dependabot alerts. (#78, #79, #81, #83, #87)
+
+  Three dev-only medium alerts remain open (`minimatch` ×2, `glob`).
+  Patched versions exist (`minimatch` 11.0.8, `glob` 14.0.6), but the
+  installed copies (`minimatch` 3.1.5 / 9.0.9 / 10.2.5, `glob` 7.2.3)
+  sit inside the `eslint`, `typescript-eslint` and `jest` trees, so
+  clearing them needs major bumps of that dev tooling. Left for a
+  follow-up; neither package is bundled into `dist/index.js`.
+
 ## v4.1.4
 
 ### Documentation
